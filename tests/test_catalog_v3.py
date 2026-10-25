@@ -372,8 +372,8 @@ class CatalogV3Tests(unittest.TestCase):
         category = next(item for item in self.catalog["categories"] if item["id"] == "desktop-environments")
         self.assertEqual(category["surface"], "desktops")
         self.assertEqual(category["selection"], {"mode": "exclusive"})
-        # 2026-08-13 产品决策: 桌面选择面收窄为 KDE Plasma / 服务器(无桌面);
-        # 其余桌面(gnome/xfce/...)保留元数据(installerVisible:false), 暂不进入选择面。
+        # 2026-08-13 产品决策: 桌面选择面收窄为 KDE Plasma / 无桌面;
+        # 2026-10-25: 其余桌面条目整条删除, 只保留 Plasma + COSMIC + 两个无桌面。
         # 2026-09-20 产品决策: COSMIC 升级为第二个一等桌面, 与 Plasma 同级随镜像附带;
         # KDE Plasma 仍为默认(defaultSelected), COSMIC 可选不默认。
         self.assertEqual(
@@ -381,34 +381,19 @@ class CatalogV3Tests(unittest.TestCase):
             ["desktop-plasma", "desktop-cosmic", "desktop-server",
              "desktop-server-minimal"],
         )
+        # 2026-10-25 产品决策: 桌面收窄为 Plasma + COSMIC 两个, 其余桌面条目整条删除。
+        self.assertEqual(
+            [d["id"] for d in self.catalog["desktops"]],
+            ["desktop-plasma", "desktop-cosmic", "desktop-server",
+             "desktop-server-minimal"],
+        )
         self.assertEqual(
             [d["id"] for d in self.catalog["desktops"]
              if d["review"]["status"] == "reviewed"],
-            ["desktop-plasma", "desktop-gnome", "desktop-xfce",
-             "desktop-hyprland", "desktop-sway", "desktop-cosmic",
-             "desktop-cinnamon", "desktop-lxqt", "desktop-lxde",
-             "desktop-mate", "desktop-budgie", "desktop-i3",
-             "desktop-openbox", "desktop-server",
+            ["desktop-plasma", "desktop-cosmic", "desktop-server",
              "desktop-server-minimal"],
         )
 
-        xfce = self.nodes["desktop-xfce"]
-        self.assertEqual(xfce["availability"]["offlinePolicy"], "online-only")
-        lxqt = self.nodes["desktop-lxqt"]
-        self.assertEqual(lxqt["review"]["status"], "reviewed")
-        self.assertEqual(lxqt["availability"]["offlinePolicy"], "online-only")
-        self.assertIn("desktop-plasma", lxqt["conflicts"])
-        self.assertNotIn("desktop-lxqt", lxqt["conflicts"])
-
-        gnome = self.nodes["desktop-gnome"]
-        self.assertEqual(
-            gnome["artifact"]["ids"],
-            [
-                "file-roller", "gnome-control-center", "gnome-disk-utility",
-                "gnome-keyring", "gnome-session", "gnome-shell",
-                "gnome-text-editor", "gnome-tweaks", "gdm", "ptyxis",
-            ],
-        )
         plasma = self.nodes["desktop-plasma"]
         self.assertEqual(plasma["review"]["status"], "reviewed")
         self.assertEqual(plasma["availability"]["offlinePolicy"], "included")
@@ -454,11 +439,6 @@ class CatalogV3Tests(unittest.TestCase):
                 continue
             self.assertIn("desktop-server-minimal", other["conflicts"])
             self.assertIn(other["id"], minimal["conflicts"])
-
-        self.assertEqual(gnome["review"]["status"], "reviewed")
-        self.assertEqual(gnome["availability"]["status"], "available")
-        self.assertEqual(gnome["availability"]["channel"], "default")
-        self.assertEqual(gnome["availability"]["offlinePolicy"], "online-only")
 
         root = self.nodes["desktop-environments"]
         self.assertEqual(root["surface"], "desktops")
