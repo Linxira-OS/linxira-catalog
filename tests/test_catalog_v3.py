@@ -230,11 +230,17 @@ class CatalogV3Tests(unittest.TestCase):
         # 2026-08-13 追加: docker/docker-compose 归入运行时(cap-containers)并默认选中(用户确认,
         #   容器运行时属系统能力, 与软件页划分: 运行时页默认勾选, 软件页用户可选)
         # 2026-08-14 修订: 游戏组件撤默认预装(用户显式选择, bundle-gaming-setup 一并装载)
+        # 2026-11-30 决策: Bash 仍是回退/系统 shell, Fish 默认离线安装;
+        # Nushell 默认选中但保持 online-only (Zeta 终端视觉统一), 由首次联网
+        # Completion 安装; Zsh 与额外 shell 工具按需在线安装。Node.js/npm 同理。
         self.assertEqual(
             [
                 "component-distrobox",
                 "component-docker",
                 "component-docker-compose",
+                "component-fish",
+                "component-nodejs",
+                "component-nushell",
                 "component-podman",
             ],
             sorted(
@@ -419,7 +425,7 @@ class CatalogV3Tests(unittest.TestCase):
                 "cosmic-settings", "cosmic-settings-daemon",
                 "cosmic-sound-theme", "cosmic-store", "cosmic-terminal",
                 "cosmic-text-editor", "cosmic-wallpapers",
-                "cosmic-workspaces", "pop-icon-theme", "sddm",
+                "cosmic-workspaces", "pop-icon-theme", "cosmic-greeter",
                 "xdg-desktop-portal-cosmic", "vulkan-swrast",
             ],
         )

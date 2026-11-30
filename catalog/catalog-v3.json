@@ -818,7 +818,8 @@
           "plasma-pa",
           "plasma-systemmonitor",
           "polkit-kde-agent",
-          "sddm",
+          "plasma-meta",
+          "plasma-login-manager",
           "spectacle",
           "systemsettings",
           "xdg-desktop-portal-kde"
@@ -908,7 +909,7 @@
           "cosmic-wallpapers",
           "cosmic-workspaces",
           "pop-icon-theme",
-          "sddm",
+          "cosmic-greeter",
           "xdg-desktop-portal-cosmic",
           "vulkan-swrast"
         ]
@@ -7474,7 +7475,7 @@
       "conflicts": [],
       "presentation": {
         "recommended": true,
-        "defaultSelected": false,
+        "defaultSelected": true,
         "order": 5
       },
       "criticalSystemCapability": false
@@ -10922,8 +10923,8 @@
         "architectures": [
           "x86_64"
         ],
-        "networkRequired": true,
-        "offlinePolicy": "online-only",
+        "networkRequired": false,
+        "offlinePolicy": "included",
         "channel": "default"
       },
       "sizeMiB": 18,
@@ -10931,8 +10932,8 @@
       "recommends": [],
       "conflicts": [],
       "presentation": {
-        "recommended": false,
-        "defaultSelected": false,
+        "recommended": true,
+        "defaultSelected": true,
         "order": 1,
         "installerVisible": true
       },
@@ -10990,8 +10991,8 @@
       "recommends": [],
       "conflicts": [],
       "presentation": {
-        "recommended": false,
-        "defaultSelected": false,
+        "recommended": true,
+        "defaultSelected": true,
         "order": 2,
         "installerVisible": true
       },
